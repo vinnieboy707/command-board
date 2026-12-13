@@ -1,0 +1,8 @@
+{
+  "name": "command-board",
+  "private": true,
+  "description": "Chenzo's command board: uptime blockers, live Base reads, audit gaps, decisions",
+  "scripts": {
+    "test": "node check.js"
+  }
+}

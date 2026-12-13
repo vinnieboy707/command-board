@@ -27,10 +27,10 @@ button.refresh{width:100%;margin-top:10px;background:var(--accent);color:#06121f
 <h1>Command board</h1>
 <div class="sub">Is it running 24/7? What stops it? Read at <span id="stamp">—</span></div>
 <div class="kpis">
-  <div class="kpi"><b>3</b><span>stopped right now</span></div>
-  <div class="kpi"><b>3</b><span>only you can clear</span></div>
-  <div class="kpi"><b>15</b><span>executive decisions</span></div>
-  <div class="kpi"><b>98</b><span>policies in force</span></div>
+  <div class="kpi"><b id="k1">—</b><span>stopped right now</span></div>
+  <div class="kpi"><b id="k2">—</b><span>only you can clear</span></div>
+  <div class="kpi"><b id="k3">—</b><span>decisions on the board</span></div>
+  <div class="kpi"><b id="k4">—</b><span>audit gaps still open</span></div>
 </div>
 <h2>1. What stops 24/7 — worst first</h2>
 <div class="filters" id="filters"><button data-f="all" class="on">all</button><button data-f="DOWN">down</button><button data-f="FIXING">fixing</button><button data-f="RISK">risk</button><button data-f="WATCH">watch</button><button data-f="you">needs you</button></div>
@@ -81,7 +81,7 @@ const DEC=[
 ["A7","Every gap that does not need you resolves itself","12/12","in force"],
 ["A8","One ordered queue for standards, audit beside it","12/12","running"]
 ];
-const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function drawGaps(f){
  document.getElementById("gaps").innerHTML=GAPS.filter(g=>f==="all"||g[2]===f||(f==="you"&&(g[3]==="you"||g[3]==="both"))).map(g=>
  `<tr data-fix="${esc(g[4])}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.fix)"><td>${g[0]}</td><td>${esc(g[1])}<div class="note">${esc(g[4])}</div></td><td><span class="chip ${g[2]}">${g[2]}</span></td><td>${g[3]}</td></tr>`).join("");
@@ -90,6 +90,10 @@ document.getElementById("filters").addEventListener("click",e=>{if(e.target.data
 document.getElementById("audit").innerHTML=AUDIT.map(a=>`<tr><td>${a[0]}</td><td>${esc(a[1])}</td><td>${a[2]}</td><td>${esc(a[3])}</td></tr>`).join("");
 document.getElementById("dec").innerHTML=DEC.map(d=>`<tr><td>${d[0]}</td><td>${esc(d[1])}</td><td>${d[2]}</td><td>${esc(d[3])}</td></tr>`).join("");
 drawGaps("all");
+document.getElementById("k1").textContent=GAPS.filter(g=>g[2]==="DOWN").length;
+document.getElementById("k2").textContent=GAPS.filter(g=>g[3]==="you"||g[3]==="both").length;
+document.getElementById("k3").textContent=DEC.length;
+document.getElementById("k4").textContent=AUDIT.filter(a=>!/^done/.test(a[3])).length;
 document.getElementById("stamp").textContent=new Date().toLocaleString();
 const RPC="https://base-rpc.publicnode.com",OP="0x7e0E77002DDb8482707086F9e3d97c8F9cd1350f",OWNER="0xbdf5cC5F73e81E5BE2d495f04BAc1A864372407a",KEEPER="0xb157626af1afc4438222895540fad665d97c807d";
 async function call(m,p){
