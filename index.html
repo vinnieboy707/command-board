@@ -26,31 +26,25 @@ button.refresh{width:100%;margin-top:10px;background:var(--accent);color:#06121f
 </style></head><body>
 <h1>Command board</h1>
 <div class="sub">Is it running 24/7? What stops it? Read at <span id="stamp">—</span></div>
-
 <div class="kpis">
   <div class="kpi"><b>3</b><span>stopped right now</span></div>
   <div class="kpi"><b>3</b><span>only you can clear</span></div>
   <div class="kpi"><b>15</b><span>executive decisions</span></div>
   <div class="kpi"><b>98</b><span>policies in force</span></div>
 </div>
-
 <h2>1. What stops 24/7 — worst first</h2>
 <div class="filters" id="filters"><button data-f="all" class="on">all</button><button data-f="DOWN">down</button><button data-f="FIXING">fixing</button><button data-f="RISK">risk</button><button data-f="WATCH">watch</button><button data-f="you">needs you</button></div>
 <table><thead><tr><th>#</th><th>What stops it</th><th>State</th><th>Who</th></tr></thead><tbody id="gaps"></tbody></table>
 <div class="note">Tap a row to copy its fix.</div>
-
 <h2>2. Live chain reads</h2>
 <div class="live" id="live"><div><span>reading…</span></div></div>
 <button class="refresh" onclick="readLive()">Refresh now</button>
 <div class="note">Base mainnet. A failed read shows FAILED, never zero.</div>
-
 <h2>3. Audit gaps</h2>
 <table><thead><tr><th>Gap</th><th>What is wrong</th><th>Risk</th><th>State</th></tr></thead><tbody id="audit"></tbody></table>
-
 <h2>4. Decisions made on my own authority</h2>
 <table><thead><tr><th>#</th><th>Decision</th><th>Seats</th><th>Outcome</th></tr></thead><tbody id="dec"></tbody></table>
 <div class="note">Needs you: gas in the keeper wallet, Termux:Boot, one phone command.</div>
-
 <script>
 const GAPS=[
 ["U1","Keeper wallet has 0 ETH on Base, so it cannot send","DOWN","you","Send about 0.0004 ETH on Base to 0x7e0E77002DDb8482707086F9e3d97c8F9cd1350f"],
@@ -88,8 +82,8 @@ const DEC=[
 ["A8","One ordered queue for standards, audit beside it","12/12","running"]
 ];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function drawGaps(filter){
- document.getElementById("gaps").innerHTML=GAPS.filter(g=>filter==="all"||g[2]===filter||(filter==="you"&&(g[3]==="you"||g[3]==="both"))).map(g=>
+function drawGaps(f){
+ document.getElementById("gaps").innerHTML=GAPS.filter(g=>f==="all"||g[2]===f||(f==="you"&&(g[3]==="you"||g[3]==="both"))).map(g=>
  `<tr data-fix="${esc(g[4])}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.fix)"><td>${g[0]}</td><td>${esc(g[1])}<div class="note">${esc(g[4])}</div></td><td><span class="chip ${g[2]}">${g[2]}</span></td><td>${g[3]}</td></tr>`).join("");
 }
 document.getElementById("filters").addEventListener("click",e=>{if(e.target.dataset.f){document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b===e.target));drawGaps(e.target.dataset.f);}});
@@ -98,8 +92,8 @@ document.getElementById("dec").innerHTML=DEC.map(d=>`<tr><td>${d[0]}</td><td>${e
 drawGaps("all");
 document.getElementById("stamp").textContent=new Date().toLocaleString();
 const RPC="https://base-rpc.publicnode.com",OP="0x7e0E77002DDb8482707086F9e3d97c8F9cd1350f",OWNER="0xbdf5cC5F73e81E5BE2d495f04BAc1A864372407a",KEEPER="0xb157626af1afc4438222895540fad665d97c807d";
-async function call(method,params){
- const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+async function call(m,p){
+ const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})});
  const j=await r.json(); if(j.error) throw new Error(j.error.message); return j.result;
 }
 async function readLive(){
@@ -107,13 +101,12 @@ async function readLive(){
  const t=new Date().toLocaleTimeString();
  try{
   const [bn,ob,own,non]=await Promise.all([call("eth_blockNumber",[]),call("eth_getBalance",[OP,"latest"]),call("eth_getBalance",[OWNER,"latest"]),call("eth_getTransactionCount",[OP,"latest"])]);
-  const opEth=(BigInt(ob)*10000n/10n**18n)/10000;
-  const ownEth=(BigInt(own)*10000n/10n**18n)/10000;
+  const opEth=Number(BigInt(ob))/1e18, ownEth=Number(BigInt(own))/1e18;
   const from="0x"+(parseInt(bn,16)-3000).toString(16);
   let logs="FAILED"; try{ logs=(await call("eth_getLogs",[{address:KEEPER,fromBlock:from,toBlock:"latest"}])).length; }catch(e){}
   box.innerHTML=`
-   <div><span>operator balance</span><b class="${opEth>0?"ok":"bad"}">${opEth} ETH</b></div>
-   <div><span>owner balance</span><b>${ownEth} ETH</b></div>
+   <div><span>operator balance</span><b class="${opEth>0?"ok":"bad"}">${opEth.toFixed(6)} ETH</b></div>
+   <div><span>owner balance</span><b>${ownEth.toFixed(6)} ETH</b></div>
    <div><span>operator nonce</span><b>${parseInt(non,16)}</b></div>
    <div><span>keeper logs, 3000 blocks</span><b>${logs}</b></div>
    <div><span>block</span><b>${parseInt(bn,16)}</b></div>
