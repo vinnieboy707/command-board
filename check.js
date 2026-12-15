@@ -15,7 +15,9 @@ function pass(name) { checks++; console.log('ok   ' + name); }
 function fail(name, why) { checks++; failures.push(name + ': ' + why); console.log('FAIL ' + name + ' — ' + why); }
 
 const PAGES = ['index.html', 'live.html'];
-const FILES = [...PAGES, 'README.md'];
+const SCRIPTS = ['loop-health.js'];
+const TESTS = ['test/loop-health.test.js'];
+const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
 
 for (const f of FILES) {
   const p = path.join(ROOT, f);
@@ -61,6 +63,56 @@ for (const f of PAGES) {
   const left = text.match(/\b(TODO|FIXME|XXX|HACK)\b/);
   if (left) fail(f + ' has no half-done marker', 'found ' + left[1]);
   else pass(f + ' has no half-done marker');
+}
+
+// Standalone scripts the pages include: they must compile and carry no half-done marker.
+for (const f of [...SCRIPTS, ...TESTS]) {
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)) continue;
+  const text = fs.readFileSync(p, 'utf8');
+  try {
+    new vm.Script(text, { filename: f });
+    pass(f + ' compiles');
+  } catch (e) {
+    fail(f + ' compiles', e.message);
+  }
+  const left = text.match(/\b(TODO|FIXME|XXX|HACK)\b/);
+  if (left) fail(f + ' has no half-done marker', 'found ' + left[1]);
+  else pass(f + ' has no half-done marker');
+}
+
+// No secret may ship. The patterns are built from pieces so this file does not match itself.
+const SECRET = [
+  ['a service-role key name', new RegExp('service' + '_role', 'i')],
+  ['a Supabase secret key', new RegExp('sb' + '_secret_')],
+  ['a JWT (legacy anon or service key)', new RegExp('ey' + 'J[A-Za-z0-9_-]{10,}\\.ey' + 'J')],
+  ['a private key block', new RegExp('-----BEGIN [A-Z ]*PRIVATE' + ' KEY-----')],
+  ['a live payment key', new RegExp('sk' + '_live_')],
+];
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    if (d.name === '.git' || d.name === 'node_modules') return [];
+    const p = path.join(dir, d.name);
+    return d.isDirectory() ? walk(p) : [p];
+  });
+}
+let secretHits = 0;
+for (const p of walk(ROOT)) {
+  const rel = path.relative(ROOT, p);
+  if (rel === 'check.js') continue;
+  const text = fs.readFileSync(p, 'utf8');
+  for (const [what, re] of SECRET) {
+    if (re.test(text)) { secretHits++; fail(rel + ' holds no secret', 'looks like ' + what); }
+  }
+}
+if (!secretHits) pass('no secret-looking string in any file');
+
+// The only key a page may carry is a publishable one.
+const lh = path.join(ROOT, 'loop-health.js');
+if (fs.existsSync(lh)) {
+  const m = fs.readFileSync(lh, 'utf8').match(/PUBLISHABLE_KEY = '([^']*)'/);
+  if (m && /^sb_publishable_[A-Za-z0-9_-]{8,}$/.test(m[1])) pass('loop-health.js carries only a publishable key');
+  else fail('loop-health.js carries only a publishable key', m ? 'PUBLISHABLE_KEY is not sb_publishable_…' : 'no PUBLISHABLE_KEY constant');
 }
 
 const readme = path.join(ROOT, 'README.md');

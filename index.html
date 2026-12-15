@@ -23,6 +23,11 @@ tr:last-child td{border-bottom:0}
 .live .bad{color:var(--bad)}.live .ok{color:var(--ok)}
 button.refresh{width:100%;margin-top:10px;background:var(--accent);color:#06121f;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:700}
 .note{color:var(--dim);font-size:12px;margin-top:8px}
+.Lquiet,.Lerrors{background:rgba(255,92,92,.16);color:var(--bad)}.Lstuck{background:rgba(255,176,32,.16);color:var(--warn)}.Lunwatched,.Ldisabled{background:rgba(139,150,163,.16);color:var(--dim)}.Lok{background:rgba(62,207,142,.14);color:var(--ok)}
+.auth{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.auth input{flex:1 1 200px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.auth button,.link{background:var(--accent);color:#06121f;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700}
+.link{background:none;color:var(--dim);padding:0;font-size:12px;font-weight:400;text-decoration:underline}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
 </style></head><body>
 <h1>Command board</h1>
 <div class="sub">Is it running 24/7? What stops it? Read at <span id="stamp">—</span></div>
@@ -32,10 +37,15 @@ button.refresh{width:100%;margin-top:10px;background:var(--accent);color:#06121f
   <div class="kpi"><b id="k3">—</b><span>decisions on the board</span></div>
   <div class="kpi"><b id="k4">—</b><span>audit gaps still open</span></div>
 </div>
-<h2>1. What stops 24/7 — worst first</h2>
+<h2>0. Projects — live loop health, worst first</h2>
+<div id="proj"><button class="refresh" id="signin">Sign in with an email link</button></div>
+<div class="auth" id="authform" hidden><input id="email" type="email" autocomplete="email" placeholder="owner email"><button id="sendlink">Email me the link</button></div>
+<div class="note" id="projnote">Owner only. No password: Supabase emails a one-time link. Read again every 60 s. A failed read shows FAILED, never zero or ok.</div>
+<details id="manual" open><summary><h2>1. What stops 24/7 — worst first <span id="manualnote">(hand-typed until the live panel has data)</span></h2></summary>
 <div class="filters" id="filters"><button data-f="all" class="on">all</button><button data-f="DOWN">down</button><button data-f="FIXING">fixing</button><button data-f="RISK">risk</button><button data-f="WATCH">watch</button><button data-f="you">needs you</button></div>
 <table><thead><tr><th>#</th><th>What stops it</th><th>State</th><th>Who</th></tr></thead><tbody id="gaps"></tbody></table>
 <div class="note">Tap a row to copy its fix.</div>
+</details>
 <h2>2. Live chain reads</h2>
 <div class="live" id="live"><div><span>reading…</span></div></div>
 <button class="refresh" onclick="readLive()">Refresh now</button>
@@ -45,6 +55,7 @@ button.refresh{width:100%;margin-top:10px;background:var(--accent);color:#06121f
 <h2>4. Decisions made on my own authority</h2>
 <table><thead><tr><th>#</th><th>Decision</th><th>Seats</th><th>Outcome</th></tr></thead><tbody id="dec"></tbody></table>
 <div class="note">Needs you: gas in the keeper wallet, Termux:Boot, one phone command.</div>
+<script src="loop-health.js"></script>
 <script>
 const GAPS=[
 ["U1","Keeper wallet has 0 ETH on Base, so it cannot send","DOWN","you","Send about 0.0004 ETH on Base to 0x7e0E77002DDb8482707086F9e3d97c8F9cd1350f"],
@@ -118,4 +129,42 @@ async function readLive(){
  }catch(e){ box.innerHTML='<div><span>chain read</span><b class="bad">FAILED</b></div><div class="note">'+esc(e.message)+'</div>'; }
 }
 readLive();
+// ── 0. Projects: the live loop health panel ──
+const LH=window.LoopHealth,SKEY="cb.session";
+let projTimer=null;
+const loadSession=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){return null;}};
+const saveSession=s=>{if(s)localStorage.setItem(SKEY,JSON.stringify(s));else localStorage.removeItem(SKEY);};
+function showSignedOut(msg){
+ clearInterval(projTimer);projTimer=null;
+ document.getElementById("proj").innerHTML='<button class="refresh" id="signin">Sign in with an email link</button>';
+ document.getElementById("signin").onclick=()=>{document.getElementById("authform").hidden=false;document.getElementById("email").focus();};
+ document.getElementById("projnote").textContent=msg||"Owner only. No password: Supabase emails a one-time link. Read again every 60 s. A failed read shows FAILED, never zero or ok.";
+ document.getElementById("manual").open=true;
+}
+async function readProjects(){
+ const {result,session}=await LH.readWithSession({fetch:fetch.bind(window),url:LH.SUPABASE_URL,key:LH.PUBLISHABLE_KEY,session:loadSession()});
+ saveSession(session);
+ if(!session){showSignedOut("Signed out: "+result.why);return;}
+ document.getElementById("authform").hidden=true;
+ document.getElementById("proj").innerHTML=LH.panelHtml(result);
+ document.getElementById("projnote").innerHTML="Read at "+esc(new Date().toLocaleTimeString())+", again every 60 s. <button class=\"link\" id=\"signout\">Sign out</button>";
+ document.getElementById("signout").onclick=()=>{saveSession(null);showSignedOut("Signed out.");};
+ // the hand-typed list folds away only once the live panel has data
+ document.getElementById("manual").open=!result.ok;
+ if(!projTimer)projTimer=setInterval(readProjects,60000);
+}
+document.getElementById("sendlink").onclick=async()=>{
+ const email=document.getElementById("email").value.trim(),note=document.getElementById("projnote");
+ if(!email){note.textContent="Type the owner email first.";return;}
+ note.textContent="Sending…";
+ const r=await LH.sendMagicLink({fetch:fetch.bind(window),url:LH.SUPABASE_URL,key:LH.PUBLISHABLE_KEY,email,redirectTo:location.origin+location.pathname});
+ note.textContent=r.ok?"Link sent. Open it on this device; it brings you back here signed in.":"Sign-in link FAILED: "+r.why;
+};
+(function startProjects(){
+ const got=LH.sessionFromHash(location.hash);
+ if(got){history.replaceState(null,"",location.pathname+location.search);
+  if(got.error){showSignedOut("Sign-in FAILED: "+got.error);return;}
+  saveSession(got);}
+ if(loadSession())readProjects();else showSignedOut();
+})();
 </script></body></html>
