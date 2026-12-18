@@ -1,0 +1,15 @@
+{
+  "device": "claude-cloud",
+  "lastAgent": "claude",
+  "lastSeen": "2026-12-18T20:00:21Z",
+  "workspace": "command-board",
+  "branch": "claude/handoff-protocol",
+  "commit": "382ba69c587c24ec0e51fca37a2c34df928740fb",
+  "version": null,
+  "kit": "1.0.0",
+  "platform": "linux",
+  "node": "v22.24.0",
+  "python": "Python 3.13.18",
+  "hooks": true,
+  "envNames": []
+}
