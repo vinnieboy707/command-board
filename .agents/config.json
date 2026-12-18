@@ -5,7 +5,12 @@
   "gates": [
     { "name": "board-check", "run": "node check.js" },
     { "name": "loop-health-tests", "run": "node test/loop-health.test.js" },
-    { "name": "handoff-kit-tests", "run": "node --test .agents/test/handoff.test.mjs" }
+    { "name": "handoff-kit-tests", "run": "node --test .agents/test/handoff.test.mjs" },
+    { "name": "lint", "run": "npx -y eslint@10.1.0 --max-warnings 0 ." },
+    { "name": "type-check", "run": "npx -y -p typescript@6.0.2 tsc --noEmit -p jsconfig.json" },
+    { "name": "html-validate", "run": "npx -y html-validate@11.29.0 index.html live.html flow.html" },
+    { "name": "coverage", "run": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 test/loop-health.test.js" },
+    { "name": "dependency-audit", "run": "npm audit --audit-level=high" }
   ],
   "protocolStart": "382ba69c587c24ec0e51fca37a2c34df928740fb"
 }

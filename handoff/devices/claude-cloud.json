@@ -1,10 +1,10 @@
 {
   "device": "claude-cloud",
   "lastAgent": "claude",
-  "lastSeen": "2026-12-18T20:00:21Z",
+  "lastSeen": "2026-12-18T20:02:00Z",
   "workspace": "command-board",
-  "branch": "claude/handoff-protocol",
-  "commit": "382ba69c587c24ec0e51fca37a2c34df928740fb",
+  "branch": "final",
+  "commit": "3273be695edbb57b0ce8e86cec4ad8e395b23a5a",
   "version": null,
   "kit": "1.0.0",
   "platform": "linux",
