@@ -1,0 +1,11 @@
+{
+  "defaultBranch": "main",
+  "versionFile": null,
+  "test": "npm test",
+  "gates": [
+    { "name": "board-check", "run": "node check.js" },
+    { "name": "loop-health-tests", "run": "node test/loop-health.test.js" },
+    { "name": "handoff-kit-tests", "run": "node --test .agents/test/handoff.test.mjs" }
+  ],
+  "protocolStart": "382ba69c587c24ec0e51fca37a2c34df928740fb"
+}
