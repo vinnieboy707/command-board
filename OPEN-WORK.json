@@ -502,6 +502,28 @@
       "owner": "claude",
       "progress": [],
       "estimateMin": 10
+    },
+    {
+      "id": "check-js-checks-flow-html-while-pages-publishes-",
+      "title": "check.js checks flow.html while Pages publishes it",
+      "state": "open",
+      "opened": "2026-12-19T04:47:33Z",
+      "next": "add flow.html cases to test/check.test.js and see them fail",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T04:47:35Z",
+          "note": "claude: chore: claim"
+        }
+      ],
+      "claim": {
+        "agent": "claude",
+        "device": "claude-cloud",
+        "branch": "claude/ready-fixes-1",
+        "at": "2026-12-19T04:47:35Z",
+        "expires": "2026-12-19T08:47:35Z"
+      }
     }
   ]
 }
