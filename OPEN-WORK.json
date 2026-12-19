@@ -42,6 +42,28 @@
       "proof": "red 4 of 5 on old live.html 2026-12-19T04:44:41Z, green 04:44:50Z, red again with fix reverted 04:45:20Z"
     },
     {
+      "id": "ready-flow-html-bar-width-missing",
+      "title": "Ready: flow.html bar width missing %",
+      "state": "done",
+      "opened": "2026-12-19T04:30:44Z",
+      "next": "write test/flow.test.js asserting every gap bar width ends in % and see it fail",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T04:45:37Z",
+          "note": "claude: chore: claim"
+        },
+        {
+          "at": "2026-12-19T04:46:01Z",
+          "note": "claude: fix: flow.html gap bar width carries %, test/flow.test.js added to npm test"
+        }
+      ],
+      "estimateMin": 5,
+      "closed": "2026-12-19T04:46:01Z",
+      "proof": "red 1 of 3 on old flow.html 2026-12-19T04:45:47Z, green 04:45:52Z, red again with fix reverted 04:45:52Z"
+    },
+    {
       "id": "final-pass-loop-health-suite-lets-a-browser-only",
       "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
@@ -161,29 +183,6 @@
       "owner": "claude",
       "progress": [],
       "estimateMin": 5
-    },
-    {
-      "id": "ready-flow-html-bar-width-missing",
-      "title": "Ready: flow.html bar width missing %",
-      "state": "open",
-      "opened": "2026-12-19T04:30:44Z",
-      "next": "write test/flow.test.js asserting every gap bar width ends in % and see it fail",
-      "route": "not started",
-      "owner": "claude",
-      "progress": [
-        {
-          "at": "2026-12-19T04:45:37Z",
-          "note": "claude: chore: claim"
-        }
-      ],
-      "estimateMin": 5,
-      "claim": {
-        "agent": "claude",
-        "device": "claude-cloud",
-        "branch": "claude/ready-fixes-1",
-        "at": "2026-12-19T04:45:37Z",
-        "expires": "2026-12-19T08:45:37Z"
-      }
     },
     {
       "id": "ready-kit-function-check-sees-no-loop-health-fun",

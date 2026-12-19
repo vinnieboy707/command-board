@@ -18,7 +18,7 @@ function fail(name, why) { checks++; failures.push(name + ': ' + why); console.l
 
 const PAGES = ['index.html', 'live.html'];
 const SCRIPTS = ['loop-health.js'];
-const TESTS = ['test/loop-health.test.js', 'test/live.test.js'];
+const TESTS = ['test/loop-health.test.js', 'test/live.test.js', 'test/flow.test.js'];
 const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
 
 for (const f of FILES) {
