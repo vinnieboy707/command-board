@@ -152,8 +152,9 @@ td{padding:6px 4px;border-bottom:1px solid #101a2e;white-space:nowrap}
 </div>
 <script>
 const rows=[["0xe83f...ddf6","1.0006705853149354",6.7014,3090929,154546],["0x47f6...5292","1.0006722703976159",6.7182,1566145,78307],["0xe2d6...7a88","1.0006837490853102",6.8328,724011,36201],["0x6ddb...cadc","1.0007114819973006",7.1098,1392557,69628],["0x1964...2e02","1.0007286085104155",7.2808,2337850,116892],["0x25d8...9191","1.0007325534222649",7.3202,1585948,79297],["0x35cc...8804","1.0007359922919647",7.3545,1525256,76263],["0xafbf...4924","1.0007395306406879",7.3898,1133764,56688],["0xca68...487a","1.0186514921258463",183.0998,47239233,2361962],["0xee28...1268","1.0198121363974153",194.2724,14394998,719750]];
+// Write the hot-accounts table; each gap bar's width is pct% of the widest gap (194 bps).
 let h='<tr><th>Account</th><th>Health (exact)</th><th>Gap bps</th><th>Gap bar</th><th>Debt</th><th>5% bonus</th></tr>';
-for(const r of rows){const pct=Math.min(100,r[2]/194*100);h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><div class="bar"><i style="width:'+pct+'"></i></div></td><td>$'+r[3].toLocaleString()+'</td><td>$'+r[4].toLocaleString()+'</td></tr>'}
+for(const r of rows){const pct=Math.min(100,r[2]/194*100);h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><div class="bar"><i style="width:'+pct+'%"></i></div></td><td>$'+r[3].toLocaleString()+'</td><td>$'+r[4].toLocaleString()+'</td></tr>'}
 document.getElementById('hot').innerHTML=h;
 </script>
 </body>

@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- check.js checks flow.html too (it exists, its inline script compiles, its local links resolve, no half-done marker), since GitHub Pages publishes it; README names it as a snapshot. The final pass now plants bugs in live.html, flow.html and check.js and expects the new tests to catch each.
+- check.js: the secret scan also refuses a raw 64-hex private key (after a key-ish name, or alone on a line), GitHub tokens, AWS access key ids and OpenAI keys; `test/check.test.js` plants each in a temp copy and expects the gate to fail, and is part of `npm test` (R-SEC-6).
+- flow.html: the gap bars draw: their width now carries `%` (a unitless CSS width is ignored); `test/flow.test.js` runs the page offline and checks every bar, and is part of `npm test` (R-TEST-4).
+- live.html: a batch of watched accounts that throws, is not a list, or leaves out an account is counted as "N reads FAILED" (and the next RPC host is tried) instead of vanishing from the book; `test/live.test.js` runs the page offline and is part of `npm test` (R-TEST-3).
 - Kit 1.0.4: the pre-push hook checks only the commits a push brings, so merging main into a branch no longer blocks the push.
 
 ### Added
