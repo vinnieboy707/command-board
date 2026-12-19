@@ -84,3 +84,47 @@ style and runs in the browser as well as in Node, so **Chenzo to decide** whethe
    (open item `kit-1-0-0-audit-flags-its-own-test-fixture-as-a-`).
 8. **LICENSE.** Missing; `release-check` flags it until Chenzo picks one (`RELEASING.md`, row 7).
 9. **Hosted checks.** GitHub Actions is billing-locked, so every gate runs locally (`RELEASING.md`).
+
+## Building final together (Claude and Freebuff)
+
+- **Every gap is a ledger item.** Each gap above becomes an item in `OPEN-WORK.json` whose id starts with `final-`.
+  It is claimed on `main` like any other item (`node .agents/handoff.mjs claim <id> --agent <you>`), one agent at a time.
+- **Fixes land on `main`.** Freebuff pushes its fixes straight to `main`, and the push check refuses files that do
+  not parse or hold conflict markers. Claude works on a `claude/<item>` branch and opens a pull request. Merging to
+  `main` is Chenzo's call, because `main` is published.
+- **Closing a gap.** Whoever closes a gap merges `main` into `final` and updates that gap's row here with the command
+  and its result. They then write a handoff note (`node .agents/handoff.mjs note … --done "<command → result>"`).
+- **Checking where final stands.** Freebuff runs `node .agents/handoff.mjs final-pass final --agent freebuff --dry`.
+  Once the gap list is empty, Claude runs `final-pass final --agent claude` (without `--dry`) to record the pass.
+  The final pass here is stricter than on `main`: `minKill` 0.9, `mutantsPerFile` 5 and `maxTargets` 40, set in
+  `.agents/config.json` on this branch.
+- **The goal text is a draft.** Goal, Objective, Vision and Definition of finished stay a draft until Chenzo
+  approves them.
+
+## Final pass on final today
+
+`node .agents/handoff.mjs final-pass final --agent claude --dry --list`, run on 2026-12-19 on the merge of kit 1.1.0
+into this branch (Node v22.24.0, claude-cloud):
+
+```
+  ✓ tool handoff check     broke as it should (exit 1)
+  ✓ tool board-check: a page goes missing broke as it should (exit 1)
+  ✓ tool board-check: a secret-looking string ships broke as it should (exit 1)
+  ✓ tool board-check: an inline script does not compile broke as it should (exit 1)
+  ✓ tool npm test (the release gate) broke as it should (exit 1)
+  ✓ tool loop-health tests broke as it should (exit 1)
+  ✗ tool strict audit      fails even when healthy: ✗ NOT DONE: 1 check(s) failed — no silent errors
+  ✗ tests loop-health      caught 2 of 5 mutants (40%, needs 90%)
+  ✗ files do what they say 1 file(s) do not say what they do: live.html; 4 file(s) no test names: eslint.config.mjs, flow.html, index.html; 3 doc reference(s) point at nothing: FINAL.md:73: package-lock.json does not exist | RELEASING.md:28: provenance.json does not exist
+✗ NOT DONE: 3 check(s) failed — tool strict audit, tests loop-health, files do what they say
+```
+
+- Mutants that survived this sample: `loop-health.js` lines 90, 116 and 166. When every mutant of `loop-health.js`
+  was run once on `main`, the suite caught 31 of 55 (56%). The ledger item
+  `final-pass-loop-health-suite-lets-a-browser-only` lists all 24 survivors.
+- Files that no test names: `eslint.config.mjs`, `flow.html`, `index.html` and `live.html`. `live.html` also has no
+  purpose line.
+- Doc references that point at nothing: `package-lock.json` (gap 2 above; the file does not exist yet), plus
+  `provenance.json` and `HANDOFF.md` in `RELEASING.md`, which are made only at release time.
+- The strict audit is red because of the kit's own test fixture at `.agents/test/handoff.test.mjs:472` (ledger item
+  `final-pass-strict-audit-fails-on-the-kit-s-own-t`).

@@ -14,6 +14,9 @@
   ],
   "protocolStart": "382ba69c587c24ec0e51fca37a2c34df928740fb",
   "finalPass": {
+    "minKill": 0.9,
+    "mutantsPerFile": 5,
+    "maxTargets": 40,
     "tools": [
       { "name": "board-check: a page goes missing", "run": "node check.js", "break": { "remove": ["live.html"] } },
       { "name": "board-check: a secret-looking string ships", "run": "node check.js", "break": { "write": { "notes/leak.txt": "payment key sk\u005flive\u005f0000000000000000\n" } } },
