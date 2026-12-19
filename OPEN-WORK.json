@@ -145,11 +145,23 @@
       "title": "Ready: live.html counts a failed batch as FAILED",
       "state": "open",
       "opened": "2026-12-19T04:30:44Z",
-      "next": "R-TEST-3 (READINESS.md, owner Claude). Verify: node test/live.test.js: 45 watched, second batch throws → the page shows \"5 reads FAILED\"; final-pass names live.html. First step: In live.html tick(), count every account whose batch threw, was not a list, or got no answer as FAILED (and try the next host), and commit the offline probe as test/live.test.js",
+      "next": "write test/live.test.js (offline fake fetch, 45 watched, batch 2 throws) and see it fail",
       "route": "not started",
       "owner": "claude",
-      "progress": [],
-      "estimateMin": 40
+      "progress": [
+        {
+          "at": "2026-12-19T04:44:21Z",
+          "note": "claude: chore: claim"
+        }
+      ],
+      "estimateMin": 40,
+      "claim": {
+        "agent": "claude",
+        "device": "claude-cloud",
+        "branch": "claude/ready-fixes-1",
+        "at": "2026-12-19T04:44:21Z",
+        "expires": "2026-12-19T08:44:21Z"
+      }
     },
     {
       "id": "ready-flow-html-bar-width-missing",
