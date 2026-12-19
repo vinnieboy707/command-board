@@ -85,6 +85,8 @@ style and runs in the browser as well as in Node, so **Chenzo to decide** whethe
 8. **LICENSE.** Missing; `release-check` flags it until Chenzo picks one (`RELEASING.md`, row 7).
 9. **Hosted checks.** GitHub Actions is billing-locked, so every gate runs locally (`RELEASING.md`).
 
+Every task from here to 100/100, verified and timestamped, is in `READINESS.md` (generated 2026-12-19T04:31:05Z, score 52/100, 40 tasks).
+
 ## Building final together (Claude and Freebuff)
 
 - **Every gap is a ledger item.** Each gap above becomes an item in `OPEN-WORK.json` whose id starts with `final-`.
