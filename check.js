@@ -18,7 +18,7 @@ function fail(name, why) { checks++; failures.push(name + ': ' + why); console.l
 
 const PAGES = ['index.html', 'live.html'];
 const SCRIPTS = ['loop-health.js'];
-const TESTS = ['test/loop-health.test.js', 'test/live.test.js', 'test/flow.test.js'];
+const TESTS = ['test/loop-health.test.js', 'test/live.test.js', 'test/flow.test.js', 'test/check.test.js'];
 const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
 
 for (const f of FILES) {
@@ -83,13 +83,22 @@ for (const f of [...SCRIPTS, ...TESTS]) {
   else pass(f + ' has no half-done marker');
 }
 
-// No secret may ship. The patterns are built from pieces so this file does not match itself.
+// No secret may ship: every file (except this one) is refused if it matches any pattern below.
+// A 64-hex value counts as a raw private key when it follows a key-ish name (private key, secret key,
+// signer/wallet key, pk) or stands alone on a line; a 64-hex in prose, such as a transaction hash, is
+// not flagged. The patterns are built from pieces so this file does not match itself.
+const HEX64 = '(?:0x)?[0-9a-fA-F]{64}(?![0-9a-fA-F])';
 const SECRET = [
   ['a service-role key name', new RegExp('service' + '_role', 'i')],
   ['a Supabase secret key', new RegExp('sb' + '_secret_')],
   ['a JWT (legacy anon or service key)', new RegExp('ey' + 'J[A-Za-z0-9_-]{10,}\\.ey' + 'J')],
   ['a private key block', new RegExp('-----BEGIN [A-Z ]*PRIVATE' + ' KEY-----')],
   ['a live payment key', new RegExp('sk' + '_live_')],
+  ['a raw private key', new RegExp('(?:priv(?:ate)?|secret|signer|wallet)[_ -]?key\\W{0,6}' + HEX64 + '|\\bpk\\W{1,6}' + HEX64, 'i')],
+  ['a raw private key', new RegExp('^[ \\t]*[\'"]?' + HEX64 + '[\'"]?[ \\t,;]*$', 'm')],
+  ['a GitHub token', new RegExp('\\b(?:gh' + '[pousr]_[A-Za-z0-9]{36,}|github' + '_pat_[A-Za-z0-9_]{22,})')],
+  ['an AWS access key', new RegExp('\\b(?:AK' + 'IA|AS' + 'IA)[0-9A-Z]{16}\\b')],
+  ['an OpenAI key', new RegExp('\\bs' + 'k-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{32,}')],
 ];
 // walk(dir): every file under dir, skipping .git and node_modules.
 function walk(dir) {

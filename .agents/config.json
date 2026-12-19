@@ -12,6 +12,7 @@
     "tools": [
       { "name": "board-check: a page goes missing", "run": "node check.js", "break": { "remove": ["live.html"] } },
       { "name": "board-check: a secret-looking string ships", "run": "node check.js", "break": { "write": { "notes/leak.txt": "payment key sk\u005flive\u005f0000000000000000\n" } } },
+      { "name": "board-check: a raw wallet key ships", "run": "node check.js", "break": { "write": { "notes/leak.txt": "private\u005fkey=0xabababababababababababababababababababababababababababababababab\n" } } },
       { "name": "board-check: an inline script does not compile", "run": "node check.js", "break": { "write": { "index.html": "<!doctype html><title>index.html live.html</title><script>function (</script>\n" } } },
       { "name": "npm test (the release gate)", "run": "npm test", "break": { "remove": ["test/loop-health.test.js"] } },
       { "name": "loop-health tests", "run": "node test/loop-health.test.js", "break": { "remove": ["loop-health.js"] } },

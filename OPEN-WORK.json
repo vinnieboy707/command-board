@@ -64,6 +64,28 @@
       "proof": "red 1 of 3 on old flow.html 2026-12-19T04:45:47Z, green 04:45:52Z, red again with fix reverted 04:45:52Z"
     },
     {
+      "id": "ready-check-js-secret-patterns-cover-raw-keys",
+      "title": "Ready: check.js secret patterns cover raw keys",
+      "state": "done",
+      "opened": "2026-12-19T04:30:44Z",
+      "next": "write test/check.test.js: a temp copy with notes/leak.txt holding a fake 64-hex key named private_key must make check.js exit 1; see it fail",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T04:46:06Z",
+          "note": "claude: chore: claim"
+        },
+        {
+          "at": "2026-12-19T04:47:24Z",
+          "note": "claude: fix: check.js secret scan refuses raw 64-hex keys and GitHub/AWS/OpenAI tokens; test/check.test.js added to npm test; final-pass tool for a raw key"
+        }
+      ],
+      "estimateMin": 20,
+      "closed": "2026-12-19T04:47:24Z",
+      "proof": "red 7 of 9 on old check.js 2026-12-19T04:46:29Z, green 04:46:41Z, red again with fix reverted 04:46:48Z"
+    },
+    {
       "id": "final-pass-loop-health-suite-lets-a-browser-only",
       "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
@@ -161,29 +183,6 @@
       "owner": "claude",
       "progress": [],
       "estimateMin": 5
-    },
-    {
-      "id": "ready-check-js-secret-patterns-cover-raw-keys",
-      "title": "Ready: check.js secret patterns cover raw keys",
-      "state": "open",
-      "opened": "2026-12-19T04:30:44Z",
-      "next": "write test/check.test.js: a temp copy with notes/leak.txt holding a fake 64-hex key named private_key must make check.js exit 1; see it fail",
-      "route": "not started",
-      "owner": "claude",
-      "progress": [
-        {
-          "at": "2026-12-19T04:46:06Z",
-          "note": "claude: chore: claim"
-        }
-      ],
-      "estimateMin": 20,
-      "claim": {
-        "agent": "claude",
-        "device": "claude-cloud",
-        "branch": "claude/ready-fixes-1",
-        "at": "2026-12-19T04:46:06Z",
-        "expires": "2026-12-19T08:46:06Z"
-      }
     },
     {
       "id": "ready-chenzo-github-secret-scanning-extras",
