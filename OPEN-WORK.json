@@ -167,11 +167,23 @@
       "title": "Ready: flow.html bar width missing %",
       "state": "open",
       "opened": "2026-12-19T04:30:44Z",
-      "next": "R-TEST-4 (READINESS.md, owner Freebuff). Verify: grep -c \"width:'+pct+'%\" flow.html → 1, and a page test asserts each bar style ends in %. First step: In flow.html change style=\"width:'+pct+'\" to style=\"width:'+pct+'%\"",
+      "next": "write test/flow.test.js asserting every gap bar width ends in % and see it fail",
       "route": "not started",
       "owner": "claude",
-      "progress": [],
-      "estimateMin": 5
+      "progress": [
+        {
+          "at": "2026-12-19T04:45:37Z",
+          "note": "claude: chore: claim"
+        }
+      ],
+      "estimateMin": 5,
+      "claim": {
+        "agent": "claude",
+        "device": "claude-cloud",
+        "branch": "claude/ready-fixes-1",
+        "at": "2026-12-19T04:45:37Z",
+        "expires": "2026-12-19T08:45:37Z"
+      }
     },
     {
       "id": "ready-kit-function-check-sees-no-loop-health-fun",
