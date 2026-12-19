@@ -24,7 +24,7 @@
       "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
       "opened": "2026-12-19T01:05:55Z",
-      "next": "Mutants that survive test/loop-health.test.js (the sample changes with each commit; 4 seen across two runs, 0 of 3 and 2 of 3 killed, needs 80%): loop-health.js:180 '&& to ||' (module.exports guard; load the file in a node:vm context with a window and no module, as index.html does, and assert window.LoopHealth); loop-health.js:27 '|| to &&' (errors_last_hour tie-break; add two rows with same state and quiet time, different errors); loop-health.js:145 '&& to ||' (readWithSession refreshes only on 401; assert a 503 does not call /auth/v1/token). Then re-run final-pass --dry --list --only tests",
+      "next": "Every mutant of loop-health.js run once (mutantsPerFile 500, dry): test/loop-health.test.js kills 31 of 55 (56%, needs 80%; final needs 90%). 24 survive at lines 27 (2), 53 (3), 65, 67, 74, 90, 91, 92, 94, 116, 137, 138, 139 (2), 141, 145, 162, 166, 169, 170, 180. Gaps: sendMagicLink and refreshSession failure paths (HTTP error, network error), the errors_last_hour tie-break, whyOf message picking, expiry-driven refresh in readWithSession (no refresh on 503), panelHtml with no reason, and the module.exports guard (load the file in a node:vm context with a window and no module, as index.html does). Reproduce: set finalPass.mutantsPerFile 500 locally, run final-pass x --agent freebuff --dry --list --only tests",
       "route": "not started",
       "owner": "claude",
       "progress": [],
