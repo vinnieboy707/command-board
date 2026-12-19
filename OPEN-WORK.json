@@ -20,6 +20,28 @@
       "proof": "audit --all lists 0 findings in .agents/test/handoff.test.mjs; node --test .agents/test/handoff.test.mjs 16/16"
     },
     {
+      "id": "ready-live-html-counts-a-failed-batch-as-failed",
+      "title": "Ready: live.html counts a failed batch as FAILED",
+      "state": "done",
+      "opened": "2026-12-19T04:30:44Z",
+      "next": "write test/live.test.js (offline fake fetch, 45 watched, batch 2 throws) and see it fail",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T04:44:21Z",
+          "note": "claude: chore: claim"
+        },
+        {
+          "at": "2026-12-19T04:45:32Z",
+          "note": "claude: fix: live.html counts every account of a failed or partial batch as FAILED and tries the next host; test/live.test.js added to npm test"
+        }
+      ],
+      "estimateMin": 40,
+      "closed": "2026-12-19T04:45:32Z",
+      "proof": "red 4 of 5 on old live.html 2026-12-19T04:44:41Z, green 04:44:50Z, red again with fix reverted 04:45:20Z"
+    },
+    {
       "id": "final-pass-loop-health-suite-lets-a-browser-only",
       "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
@@ -139,29 +161,6 @@
       "owner": "claude",
       "progress": [],
       "estimateMin": 5
-    },
-    {
-      "id": "ready-live-html-counts-a-failed-batch-as-failed",
-      "title": "Ready: live.html counts a failed batch as FAILED",
-      "state": "open",
-      "opened": "2026-12-19T04:30:44Z",
-      "next": "write test/live.test.js (offline fake fetch, 45 watched, batch 2 throws) and see it fail",
-      "route": "not started",
-      "owner": "claude",
-      "progress": [
-        {
-          "at": "2026-12-19T04:44:21Z",
-          "note": "claude: chore: claim"
-        }
-      ],
-      "estimateMin": 40,
-      "claim": {
-        "agent": "claude",
-        "device": "claude-cloud",
-        "branch": "claude/ready-fixes-1",
-        "at": "2026-12-19T04:44:21Z",
-        "expires": "2026-12-19T08:44:21Z"
-      }
     },
     {
       "id": "ready-flow-html-bar-width-missing",

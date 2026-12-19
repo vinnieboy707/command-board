@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- live.html: a batch of watched accounts that throws, is not a list, or leaves out an account is counted as "N reads FAILED" (and the next RPC host is tried) instead of vanishing from the book; `test/live.test.js` runs the page offline and is part of `npm test` (R-TEST-3).
 - Kit 1.0.4: the pre-push hook checks only the commits a push brings, so merging main into a branch no longer blocks the push.
 
 ### Added

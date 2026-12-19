@@ -11,12 +11,14 @@ const ROOT = __dirname;
 let checks = 0;
 const failures = [];
 
+// pass(name): count one check and print it as ok.
 function pass(name) { checks++; console.log('ok   ' + name); }
+// fail(name, why): count one check, record it as a failure and print why.
 function fail(name, why) { checks++; failures.push(name + ': ' + why); console.log('FAIL ' + name + ' — ' + why); }
 
 const PAGES = ['index.html', 'live.html'];
 const SCRIPTS = ['loop-health.js'];
-const TESTS = ['test/loop-health.test.js'];
+const TESTS = ['test/loop-health.test.js', 'test/live.test.js'];
 const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
 
 for (const f of FILES) {
@@ -89,6 +91,7 @@ const SECRET = [
   ['a private key block', new RegExp('-----BEGIN [A-Z ]*PRIVATE' + ' KEY-----')],
   ['a live payment key', new RegExp('sk' + '_live_')],
 ];
+// walk(dir): every file under dir, skipping .git and node_modules.
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
     if (d.name === '.git' || d.name === 'node_modules') return [];
