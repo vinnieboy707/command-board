@@ -18,6 +18,50 @@
       "estimateMin": 15,
       "closed": "2026-12-18T20:14:20Z",
       "proof": "audit --all lists 0 findings in .agents/test/handoff.test.mjs; node --test .agents/test/handoff.test.mjs 16/16"
+    },
+    {
+      "id": "final-pass-loop-health-suite-lets-a-browser-only",
+      "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
+      "state": "open",
+      "opened": "2026-12-19T01:05:55Z",
+      "next": "Every mutant of loop-health.js run once (mutantsPerFile 500, dry): test/loop-health.test.js kills 31 of 55 (56%, needs 80%; final needs 90%). 24 survive at lines 27 (2), 53 (3), 65, 67, 74, 90, 91, 92, 94, 116, 137, 138, 139 (2), 141, 145, 162, 166, 169, 170, 180. Gaps: sendMagicLink and refreshSession failure paths (HTTP error, network error), the errors_last_hour tie-break, whyOf message picking, expiry-driven refresh in readWithSession (no refresh on 503), panelHtml with no reason, and the module.exports guard (load the file in a node:vm context with a window and no module, as index.html does). Reproduce: set finalPass.mutantsPerFile 500 locally, run final-pass x --agent freebuff --dry --list --only tests",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "final-pass-the-three-pages-have-no-test-and-live",
+      "title": "Final pass: the three pages have no test and live.html has no purpose line",
+      "state": "open",
+      "opened": "2026-12-19T01:05:55Z",
+      "next": "3 files no test names: index.html, live.html, flow.html; 1 file with no purpose line: live.html (index.html and flow.html pass only because a CSS line starting with * reads as a comment, a kit false pass). flow.html is also not in check.js PAGES and not in README. Add an opening <!-- purpose --> comment to each page, add flow.html to check.js PAGES and README (or retire it, Chenzo decides), and a test that loads each page's inline script",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 45
+    },
+    {
+      "id": "final-pass-9-doc-references-in-kit-text-point-at",
+      "title": "Final pass: 9 doc references in kit text point at files that do not exist on main",
+      "state": "open",
+      "opened": "2026-12-19T01:05:55Z",
+      "next": "FINAL.md x7 (.agents/AGENTS-BLOCK.md:42, AGENTS.md:44, CONTRIBUTING.md:87,90,94,97, RELEASING.md:95; it exists only on the final branch), provenance.json (RELEASING.md:28) and HANDOFF.md (RELEASING.md:50) are made at release time. Kit text: fix in the kit (kit 1.1.1: name them as 'the final branch's FINAL.md' or let docReferences skip release-time files), then recopy byte-identical",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "final-pass-strict-audit-fails-on-the-kit-s-own-t",
+      "title": "Final pass: strict audit fails on the kit's own test fixture",
+      "state": "open",
+      "opened": "2026-12-19T01:05:55Z",
+      "next": ".agents/test/handoff.test.mjs:472 writes a literal empty catch ('catch {}') so 'node .agents/handoff.mjs audit --all' reports 1 silent error and the final-pass tool 'strict audit' fails even when healthy; same bug kit 1.0.1 fixed. Kit 1.1.1: build the fixture from pieces, recopy byte-identical, then audit --all must print ALL CHECKS PASS. Do not add .agents/test to auditIgnore",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 15
     }
   ]
 }
