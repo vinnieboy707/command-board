@@ -21,10 +21,10 @@
     },
     {
       "id": "final-pass-loop-health-suite-lets-a-browser-only",
-      "title": "Final pass: loop-health suite lets a browser-only mutant survive",
+      "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
       "opened": "2026-12-19T01:05:55Z",
-      "next": "loop-health.js:180 '&& to ||' survives (killed 2 of 3 mutants, 67%, needs 80%): in test/loop-health.test.js load loop-health.js in a node:vm context with a window object and no module (the way index.html loads it) and assert window.LoopHealth is set; re-run final-pass --dry --list",
+      "next": "Mutants that survive test/loop-health.test.js (the sample changes with each commit; 4 seen across two runs, 0 of 3 and 2 of 3 killed, needs 80%): loop-health.js:180 '&& to ||' (module.exports guard; load the file in a node:vm context with a window and no module, as index.html does, and assert window.LoopHealth); loop-health.js:27 '|| to &&' (errors_last_hour tie-break; add two rows with same state and quiet time, different errors); loop-health.js:145 '&& to ||' (readWithSession refreshes only on 401; assert a 503 does not call /auth/v1/token). Then re-run final-pass --dry --list --only tests",
       "route": "not started",
       "owner": "claude",
       "progress": [],
