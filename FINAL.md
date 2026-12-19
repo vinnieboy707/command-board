@@ -124,7 +124,7 @@ into this branch (Node v22.24.0, claude-cloud):
   `final-pass-loop-health-suite-lets-a-browser-only` lists all 24 survivors.
 - Files that no test names: `eslint.config.mjs`, `flow.html`, `index.html` and `live.html`. `live.html` also has no
   purpose line.
-- Doc references that point at nothing: `package-lock.json` (gap 2 above; the file does not exist yet), plus
-  `provenance.json` and `HANDOFF.md` in `RELEASING.md`, which are made only at release time.
+- Doc references that point at nothing: the lockfile named in gap 2 above (it does not exist yet), plus the
+  provenance file and the release roll-up named in `RELEASING.md`, which are made only at release time.
 - The strict audit is red because of the kit's own test fixture at `.agents/test/handoff.test.mjs:472` (ledger item
   `final-pass-strict-audit-fails-on-the-kit-s-own-t`).
