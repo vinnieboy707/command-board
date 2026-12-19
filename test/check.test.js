@@ -21,6 +21,8 @@ function runCheck(plant) {
   fs.rmSync(dir, { recursive: true, force: true });
   return { code: r.status, out: r.stdout + r.stderr };
 }
+// leak(text): plant text in notes/leak.txt. It sits in a subfolder, so the gate sees it only if check.js
+// walk() recurses into folders: every leak case below is also a test of walk().
 function leak(text) {
   return (dir) => { fs.mkdirSync(path.join(dir, 'notes'), { recursive: true }); fs.writeFileSync(path.join(dir, 'notes', 'leak.txt'), text); };
 }
@@ -34,6 +36,13 @@ const cases = [
   ['a GitHub fine-grained token fails', leak('github' + '_pat_' + '11ABC'.repeat(5) + '\n'), 1, /looks like a GitHub token/],
   ['an AWS access key id fails', leak('aws ' + 'AK' + 'IA' + 'ABCDEFGHIJKLMNOP' + '\n'), 1, /looks like an AWS access key/],
   ['an OpenAI key fails', leak('openai ' + 's' + 'k-' + 'proj-' + 'Ab1'.repeat(16) + '\n'), 1, /looks like an OpenAI key/],
+  ['flow.html with an inline script that does not compile fails', (dir) => {
+    const f = path.join(dir, 'flow.html');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<script>', '<script>function (')); }, 1, /FAIL flow\.html inline JS compiles/],
+  ['flow.html with a broken local link fails', (dir) => {
+    const f = path.join(dir, 'flow.html');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</body>', '<a href="gone.html">x</a></body>')); }, 1, /FAIL flow\.html link gone\.html resolves/],
+  ['flow.html missing fails', (dir) => fs.rmSync(path.join(dir, 'flow.html')), 1, /FAIL flow\.html — file missing/],
   ['a 64-hex transaction hash in prose passes', leak('tx 0x' + HEX64 + ' confirmed in block 10\n'), 0, /PASS: \d+ checks/],
 ];
 

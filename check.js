@@ -16,7 +16,8 @@ function pass(name) { checks++; console.log('ok   ' + name); }
 // fail(name, why): count one check, record it as a failure and print why.
 function fail(name, why) { checks++; failures.push(name + ': ' + why); console.log('FAIL ' + name + ' — ' + why); }
 
-const PAGES = ['index.html', 'live.html'];
+// Every page GitHub Pages publishes from main; each must exist, compile, link only to files here and be named in README.md.
+const PAGES = ['index.html', 'live.html', 'flow.html'];
 const SCRIPTS = ['loop-health.js'];
 const TESTS = ['test/loop-health.test.js', 'test/live.test.js', 'test/flow.test.js', 'test/check.test.js'];
 const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];

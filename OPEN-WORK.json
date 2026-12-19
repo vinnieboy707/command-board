@@ -86,6 +86,27 @@
       "proof": "red 7 of 9 on old check.js 2026-12-19T04:46:29Z, green 04:46:41Z, red again with fix reverted 04:46:48Z"
     },
     {
+      "id": "check-js-checks-flow-html-while-pages-publishes-",
+      "title": "check.js checks flow.html while Pages publishes it",
+      "state": "done",
+      "opened": "2026-12-19T04:47:33Z",
+      "next": "add flow.html cases to test/check.test.js and see them fail",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T04:47:35Z",
+          "note": "claude: chore: claim"
+        },
+        {
+          "at": "2026-12-19T04:48:55Z",
+          "note": "claude: feat: check.js PAGES includes flow.html (README names it as a snapshot); final pass plants bugs in live.html, flow.html and check.js"
+        }
+      ],
+      "closed": "2026-12-19T04:48:55Z",
+      "proof": "red 3 of 12 before the fix 2026-12-19T04:47:42Z, green 04:47:51Z, red again with flow.html removed from PAGES 04:47:53Z"
+    },
+    {
       "id": "final-pass-loop-health-suite-lets-a-browser-only",
       "title": "Final pass: loop-health suite lets mutants of loop-health.js survive",
       "state": "open",
@@ -502,28 +523,6 @@
       "owner": "claude",
       "progress": [],
       "estimateMin": 10
-    },
-    {
-      "id": "check-js-checks-flow-html-while-pages-publishes-",
-      "title": "check.js checks flow.html while Pages publishes it",
-      "state": "open",
-      "opened": "2026-12-19T04:47:33Z",
-      "next": "add flow.html cases to test/check.test.js and see them fail",
-      "route": "not started",
-      "owner": "claude",
-      "progress": [
-        {
-          "at": "2026-12-19T04:47:35Z",
-          "note": "claude: chore: claim"
-        }
-      ],
-      "claim": {
-        "agent": "claude",
-        "device": "claude-cloud",
-        "branch": "claude/ready-fixes-1",
-        "at": "2026-12-19T04:47:35Z",
-        "expires": "2026-12-19T08:47:35Z"
-      }
     }
   ]
 }

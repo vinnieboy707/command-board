@@ -2,12 +2,13 @@
 
 Chenzo's command board: is the stack running 24/7, what stops him, and what he must still clear.
 
-Two static pages, no build step, no dependencies:
+Three static pages, no build step, no dependencies:
 
 - `index.html` — the board: live project health (owner sign-in), uptime blockers worst first, live Base reads, audit gaps, decisions taken on my own authority.
 - `live.html` — the mainnet hunt: watched Aave accounts read straight from chain, gas, our contract state, money held.
+- `flow.html` — Honeycomb Flow: a frozen snapshot of the whole machine read at 2026-12-16 20:21 PST, not a live feed. It is published, so `npm test` checks it; whether it stays is Chenzo's call (READINESS.md R-OPS-2).
 
-Open either file in a browser, or serve the folder with `python3 -m http.server`.
+Open any of them in a browser, or serve the folder with `python3 -m http.server`.
 
 A failed chain read shows as FAILED, never as zero.
 
