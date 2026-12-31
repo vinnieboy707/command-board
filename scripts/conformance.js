@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Operator script that runs conformance for command-board.
 'use strict';
 // Conformance check for command-board. Reads AGENTS.md and the shared numbered rule list
 // (R01-R55, root AGENTS.md) and fails listing each BROKEN rule ID.

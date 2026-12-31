@@ -4,7 +4,7 @@
 
 Repository purpose: Static command board pages showing stack uptime, blockers, live Aave accounts, gas, contract state and money held.
 
-Counts: 44 active, 0 unused (archived), 0 orphaned, 0 duplicate, 0 missing; 0 external.
+Counts: 51 active, 0 unused (archived), 0 orphaned, 0 duplicate, 0 missing; 0 external.
 
 Status key: active = referenced and used; unused = dead and archived under archive/; orphaned = defined here with no caller or reader; duplicate = copy of another file or repo; missing = expected but absent.
 
@@ -27,7 +27,9 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `RELEASING.md` | Documents Releasing — the final-touches procedure for every version. | active | used: referenced by the repository. |
 | `SECURITY.md` | Security policy and reporting steps for command-board. | active | used: referenced by the repository. |
 | `check.js` | Check module or file in command-board. | active | used: referenced by the repository. |
+| `docs/COVERAGE_MAP.md` | Documents Coverage map — command-board. | active | used: referenced by the repository. |
 | `docs/FILE_PURPOSES.md` | Generated index of every file's purpose and status in this repository. | active | used: generated index of every tracked file. |
+| `docs/VOCABULARY.md` | Documents Vocabulary — command-board. | active | used: referenced by the repository. |
 | `docs/agents-rules.json` | JSON data or configuration for agents rules in command-board. | active | used: referenced by the repository. |
 | `docs/file-purposes.json` | Configuration for the purpose index and file verdicts. | active | used: referenced by the repository. |
 | `flow.html` | Flow module or file in command-board. | active | used: referenced by the repository. |
@@ -46,14 +48,19 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `handoff/log/20261219T042210678Z-claude-claude-cloud-68edf9.md` | Markdown document 20261219 T042210678 Z claude claude cloud 68edf9 for command-board. | active | used: referenced by the repository. |
 | `handoff/log/20261219T043119440Z-claude-claude-cloud-0ac6b6.md` | Markdown document 20261219 T043119440 Z claude claude cloud 0ac6b6 for command-board. | active | used: referenced by the repository. |
 | `handoff/log/20261219T043852148Z-claude-claude-cloud-5e6ae3.md` | Markdown document 20261219 T043852148 Z claude claude cloud 5e6ae3 for command-board. | active | used: referenced by the repository. |
+| `handoff/log/20261231T220227327Z-freebuff-freebuff-cloud-89dfb9.md` | Markdown document 20261231 T220227327 Z freebuff freebuff cloud 89dfb9 for command-board. | active | used: referenced by the repository. |
 | `index.html` | Index module or file in command-board. | active | used: referenced by the repository. |
 | `live.html` | Live module or file in command-board. | active | used: referenced by the repository. |
 | `loop-health.js` | Loop-health.js — the Projects panel's logic, kept apart from the page so Node can test it. | active | used: referenced by the repository. |
 | `package.json` | JSON data or configuration for package in command-board. | active | used: referenced by the repository. |
-| `scripts/agents_rules.py` | Operator script that runs agents rules for command-board. | active | used: referenced by the repository. |
+| `scripts/agents_rules.py` | Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break. | active | used: referenced by the repository. |
+| `scripts/conformance.js` | Operator script that runs conformance for command-board. | active | used: referenced by the repository. |
 | `scripts/file_purposes.py` | Operator script that runs file purposes for command-board. | active | used: referenced by the repository. |
+| `test/conformance.test.js` | Test file that checks conformance.test for command-board. | active | used: referenced by the repository. |
 | `test/loop-health.test.js` | Test file that checks loop health.test for command-board. | active | used: referenced by the repository. |
+| `test/pages.test.js` | Test file that checks pages.test for command-board. | active | used: referenced by the repository. |
 | `test/purpose-rules.test.js` | Fail when a source file lacks a purpose line or an active file is unreferenced, and when the repository breaks an AGENTS.md rule. | active | used: referenced by the repository. |
+| `test/run-all.js` | Test file that checks run all for command-board. | active | used: referenced by the repository. |
 
 ## AGENTS.md rules enforced by scripts/agents_rules.py
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Test file that checks run all for command-board.
 'use strict';
 // One command for command-board: runs every check and exits non-zero on any failure or warning.
 const { spawnSync } = require('node:child_process');
@@ -11,6 +12,7 @@ const steps = [
   ['page rule tests', 'test/pages.test.js'],
   ['conformance test', 'test/conformance.test.js'],
   ['conformance check', 'scripts/conformance.js'],
+  ['purpose and rules tests', 'test/purpose-rules.test.js'],
   ['handoff kit tests', '.agents/test/handoff.test.mjs'],
 ];
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Test file that checks pages.test for command-board.
 'use strict';
 // Tests for the shipped pages and the repo rules they must keep.
 const assert = require('node:assert/strict');

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Test file that checks conformance.test for command-board.
 'use strict';
 // Test wrapper for the command-board conformance check: fails when any rule is broken.
 const assert = require('node:assert/strict');
