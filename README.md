@@ -1,5 +1,10 @@
 # command-board
 
+> **Purpose (plain words):** Chenzo's command board: static web pages that show whether the stack is running 24/7, which blockers stop it, live Aave accounts read straight from Base, gas, our contract state and the money held.
+>
+> **Status, verified 2026-12-31:** **WORKING and deployed.** Checks: `node check.js` passes 18/18 exit 0, `node test/loop-health.test.js` passes 8/8 exit 0. Live: `https://vinnieboy707.github.io/command-board/` (HTTP 200) and `https://vinnieboy707.github.io/command-board/live.html` (HTTP 200). Included in the USB "works" folder.
+> **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
+
 Chenzo's command board: is the stack running 24/7, what stops him, and what he must still clear.
 
 Two static pages, no build step, no dependencies:
