@@ -3,7 +3,7 @@
   "private": true,
   "description": "Chenzo's command board: uptime blockers, live Base reads, audit gaps, decisions",
   "scripts": {
-    "test": "node check.js && node test/loop-health.test.js && node test/pages.test.js && node test/conformance.test.js",
+    "test": "node check.js && node test/loop-health.test.js && node test/pages.test.js && node test/conformance.test.js && node test/purpose-rules.test.js",
     "check:all": "node test/run-all.js"
   }
 }

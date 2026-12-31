@@ -1,3 +1,4 @@
+// PURPOSE: Loop-health.js — the Projects panel's logic, kept apart from the page so Node can test it.
 // loop-health.js — the Projects panel's logic, kept apart from the page so Node can test it.
 // It signs the owner in with a Supabase email magic link (no password), then reads public.loop_health and the open
 // rows of public.project_instructions over PostgREST with the session token. The only key here is the project's

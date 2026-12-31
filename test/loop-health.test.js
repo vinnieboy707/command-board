@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Test file that checks loop health.test for command-board.
 'use strict';
 // Local test for loop-health.js. A small HTTP server stands in for the Chronos Supabase project:
 //   POST /auth/v1/otp                       stands in for Supabase Auth sending the magic-link email

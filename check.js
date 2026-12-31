@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Check module or file in command-board.
 'use strict';
 // Gate for command-board: a static site with inline scripts.
 // It checks the files that ship, compiles every inline script, resolves local
