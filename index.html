@@ -118,7 +118,7 @@ async function readLive(){
   const [bn,ob,own,non]=await Promise.all([call("eth_blockNumber",[]),call("eth_getBalance",[OP,"latest"]),call("eth_getBalance",[OWNER,"latest"]),call("eth_getTransactionCount",[OP,"latest"])]);
   const opEth=Number(BigInt(ob))/1e18, ownEth=Number(BigInt(own))/1e18;
   const from="0x"+(parseInt(bn,16)-3000).toString(16);
-  let logs="FAILED"; try{ logs=(await call("eth_getLogs",[{address:KEEPER,fromBlock:from,toBlock:"latest"}])).length; }catch(e){}
+  let logs="FAILED"; try{ logs=(await call("eth_getLogs",[{address:KEEPER,fromBlock:from,toBlock:"latest"}])).length; }catch(e){/* strict: logs stays FAILED on a failed read */}
   box.innerHTML=`
    <div><span>operator balance</span><b class="${opEth>0?"ok":"bad"}">${opEth.toFixed(6)} ETH</b></div>
    <div><span>owner balance</span><b>${ownEth.toFixed(6)} ETH</b></div>

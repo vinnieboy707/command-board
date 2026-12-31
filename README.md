@@ -13,12 +13,13 @@
 
 Chenzo's command board: is the stack running 24/7, what stops him, and what he must still clear.
 
-Two static pages, no build step, no dependencies:
+Three static pages, no build step, no dependencies:
 
 - `index.html` — the board: live project health (owner sign-in), uptime blockers worst first, live Base reads, audit gaps, decisions taken on my own authority.
 - `live.html` — the mainnet hunt: watched Aave accounts read straight from chain, gas, our contract state, money held.
+- `flow.html` — the Honeycomb flow: a snapshot table of the hot accounts with a gap bar.
 
-Open either file in a browser, or serve the folder with `python3 -m http.server`.
+Open any file in a browser, or serve the folder with `python3 -m http.server` (Machine: BOTH (same command on either)).
 
 A failed chain read shows as FAILED, never as zero.
 
@@ -37,9 +38,13 @@ Supabase project (`https://cgahfflzotplqsanetbb.supabase.co`), worst state first
 
 ## Gate
 
-```
+```bash
 npm test
+npm run check:all   # every check: site gate, page logic, page rules, conformance, handoff kit
 ```
+
+Repo maps: [docs/COVERAGE_MAP.md](docs/COVERAGE_MAP.md) and [docs/VOCABULARY.md](docs/VOCABULARY.md).
+`scripts/conformance.js` reads the AGENTS.md rules and fails listing each broken rule ID.
 
 Runs `check.js`: every page and script exists, every inline and included script compiles, local links resolve, no
 `TODO`/`FIXME`/`XXX`/`HACK` markers, no secret-looking string in any file, and the only key shipped is a publishable

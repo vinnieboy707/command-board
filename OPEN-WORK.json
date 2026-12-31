@@ -35,11 +35,23 @@
       "title": "Final pass: the three pages have no test and live.html has no purpose line",
       "state": "open",
       "opened": "2026-12-19T01:05:55Z",
-      "next": "3 files no test names: index.html, live.html, flow.html; 1 file with no purpose line: live.html (index.html and flow.html pass only because a CSS line starting with * reads as a comment, a kit false pass). flow.html is also not in check.js PAGES and not in README. Add an opening <!-- purpose --> comment to each page, add flow.html to check.js PAGES and README (or retire it, Chenzo decides), and a test that loads each page's inline script",
+      "next": "none: page tests, conformance and check:all are green",
       "route": "not started",
       "owner": "claude",
-      "progress": [],
-      "estimateMin": 45
+      "progress": [
+        {
+          "at": "2026-12-31T22:02:27Z",
+          "note": "freebuff: add flow.html to the gate, fix flow gap bar unit, live batch-failure and address validation, index/live strict catches, raw-key secret pattern, page tests, coverage map, vocabulary, conformance check and check:all"
+        }
+      ],
+      "estimateMin": 45,
+      "claim": {
+        "agent": "freebuff",
+        "device": "freebuff-cloud",
+        "branch": "main",
+        "at": "2026-12-31T22:02:27Z",
+        "expires": "2027-01-01T02:02:27Z"
+      }
     },
     {
       "id": "final-pass-9-doc-references-in-kit-text-point-at",

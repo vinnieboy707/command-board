@@ -14,7 +14,7 @@ const failures = [];
 function pass(name) { checks++; console.log('ok   ' + name); }
 function fail(name, why) { checks++; failures.push(name + ': ' + why); console.log('FAIL ' + name + ' — ' + why); }
 
-const PAGES = ['index.html', 'live.html'];
+const PAGES = ['index.html', 'live.html', 'flow.html'];
 const SCRIPTS = ['loop-health.js'];
 const TESTS = ['test/loop-health.test.js'];
 const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
@@ -88,6 +88,7 @@ const SECRET = [
   ['a JWT (legacy anon or service key)', new RegExp('ey' + 'J[A-Za-z0-9_-]{10,}\\.ey' + 'J')],
   ['a private key block', new RegExp('-----BEGIN [A-Z ]*PRIVATE' + ' KEY-----')],
   ['a live payment key', new RegExp('sk' + '_live_')],
+  ['a raw 32-byte private key', new RegExp('0x' + '[0-9a-fA-F]{64}')],
 ];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
