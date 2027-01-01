@@ -37,3 +37,8 @@ Every term names the file and token of the test that fails when the term stops b
 - Plain meaning: the label on a command that says which computer it runs on (`PHONE`, `LAPTOP` or `BOTH`).
 - Source: root AGENTS.md R27.
 - Enforced by: `scripts/conformance.js` :: `README commands do not name their machine`
+
+## Term: complete
+- Plain meaning: a project, file or item is complete only when its full check ran on the current code, exited 0, and showed every test passed with strict lint, strict TypeScript and strict Python clean (each where the project uses that language or tool). A check that was not run, was skipped, or did not exit 0 means not complete. A code change after the check makes the claim out of date until the check is run again.
+- Source: root AGENTS.md R16 (one gate command exits 0) and R32 (evidence before claim); README.md "Gate".
+- Enforced by: `test/conformance.test.js` :: `complete is defined as a full check that exited 0`

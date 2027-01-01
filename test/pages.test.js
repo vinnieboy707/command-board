@@ -83,7 +83,7 @@ async function main() {
   // README keeps the purpose header and names the pages and the maps.
   const readme = read('README.md');
   assert.match(readme, /^> \*\*Purpose \(plain words\):\*\*/m);
-  assert.match(readme, /^> \*\*Status, verified 2026-12-31:\*\*/m);
+  assert.match(readme, /^> \*\*Status, verified 2027-01-01:\*\* \*\*complete\*\* — .*exited 0.*every test passed/m);
   for (const page of ['index.html', 'live.html', 'flow.html']) assert.ok(readme.includes(page), 'README must name ' + page);
   assert.ok(readme.includes('docs/COVERAGE_MAP.md') && readme.includes('docs/VOCABULARY.md'));
   ok('README purpose header, pages and maps are present');
