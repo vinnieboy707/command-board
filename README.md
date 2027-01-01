@@ -43,7 +43,7 @@ npm test
 npm run check:all   # every check: site gate, page logic, page rules, conformance, handoff kit
 ```
 
-Repo maps: [docs/COVERAGE_MAP.md](docs/COVERAGE_MAP.md) and [docs/VOCABULARY.md](docs/VOCABULARY.md).
+Repo maps: [docs/COVERAGE_MAP.md](docs/COVERAGE_MAP.md), [docs/VOCABULARY.md](docs/VOCABULARY.md) and [docs/FILE_PURPOSES.md](docs/FILE_PURPOSES.md).
 `scripts/conformance.js` reads the AGENTS.md rules and fails listing each broken rule ID.
 
 Runs `check.js`: every page and script exists, every inline and included script compiles, local links resolve, no
